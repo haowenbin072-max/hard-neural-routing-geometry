@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use these replication materials, please cite this collection."
+title: "Sharp Geometric Criteria for Stability and Finite Correction in Hard Neural Routing: Replication Data and Code"
+type: software
+authors:
+  - family-names: Hao
+    given-names: Wenbin
+    affiliation: Independent Researcher

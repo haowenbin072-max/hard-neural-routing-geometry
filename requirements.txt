@@ -1,0 +1,5 @@
+# CPU calculations; tested together on Python 3.9.
+numpy==1.26.3
+torch==2.8.0
+matplotlib==3.9.4
+# Tectonic 0.17.0 is a separate executable (not a Python package).

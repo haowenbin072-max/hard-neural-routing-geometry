@@ -1,0 +1,114 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{txfonts}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+ every node/.style={inner sep=0pt,outer sep=0pt,text=Fink,font=\sffamily\fontsize{7.3}{8}\selectfont},
+ key/.style={anchor=west,font=\sffamily\bfseries\fontsize{6.5}{7.2}\selectfont,text=Fslate},
+ head/.style={anchor=west,font=\sffamily\bfseries\fontsize{9.5}{10.4}\selectfont},
+ small/.style={font=\sffamily\fontsize{6.8}{7.5}\selectfont},
+ axis/.style={draw=Fslate,line width=.42pt},
+ gridline/.style={draw=Fgrid,line width=.32pt},
+ declare function={fcosh(\t)=(exp(\t)+exp(-\t))/2;
+    phirat(\t,\k)=(fcosh(\t/2)/fcosh(\t/(2*(\k-1))))^2;}]
+\definecolor{Fink}{HTML}{18323F}
+\definecolor{Fslate}{HTML}{4F6270}
+\definecolor{Fgrid}{HTML}{CBD6D7}
+\definecolor{Fjade}{HTML}{006F68}
+\definecolor{Fmint}{HTML}{DAF0E9}
+\definecolor{Fterra}{HTML}{A84A29}
+\definecolor{Flilac}{HTML}{655B8B}
+\path[use as bounding box] (0,0) rectangle (15.8,5.95);
+\foreach \x/\tag/\ttl in {
+  .04/{A\quad THEOREMS 1 \& 2}/{Correction without stability},
+  5.24/{B\quad FOUR-SLOT READ}/{The rival changes},
+  10.63/{C\quad THEOREM 3}/{An exact range cutoff}} {
+  \draw[Fjade,line width=1.45pt] (\x,5.72)--++(.34,0);
+  \node[key] at (\x+.46,5.72) {\tag};
+  \node[head] at (\x,5.27) {\ttl};}
+\draw[gridline] (5.00,.04)--(5.00,5.85) (10.42,.04)--(10.42,5.85);
+\foreach \cx/\half/\N in {1.19/45/4,3.55/30/6}{
+  \begin{scope}[shift={(\cx,3.42)}]
+   \path[fill=Fmint] (0,0)--(-\half:1.28) arc[start angle=-\half,end angle=\half,radius=1.28]--cycle;
+   \draw[Fjade!65,line width=.48pt,dash pattern=on 1.7pt off 1.25pt] (-\half:1.28)--(0,0)--(\half:1.28);
+   \draw[Fgrid,line width=.48pt,densely dotted] (0,0) circle[radius=.89cm];
+   \draw[Fslate,line width=.62pt] (0:.89) \foreach \i in {1,...,\N}{--({360*\i/\N}:.89)} --cycle;
+   \foreach \i in {1,...,\N} \fill[Fslate] ({360*\i/\N}:.89) circle[radius=1.05pt];
+   \ifnum\N=4
+    \draw[Fink,line width=1pt] (90:.89)--(0:.89)--(270:.89);
+    \draw[Fink,line width=.65pt] (.89,0) ++(135:.23)--++(225:.23)--++(315:.23);
+   \else
+    \draw[Fterra,line width=1.08pt] (60:.89)--(0:.89)--(300:.89);
+    \draw[Fterra,line width=.75pt] (.89,0) ++(120:.26) arc[start angle=120,end angle=240,radius=.26];
+   \fi
+   \draw[Fjade,line width=1.06pt,->,>=stealth] (0,0)--(.83,0);
+   \fill[Fink] (0,0) circle[radius=.75pt];
+   \fill[Fjade] (.89,0) circle[radius=1.65pt];
+   \node[small,text=Fjade,anchor=south] at (.34,.045) {$a_y$};
+  \end{scope}}
+\node[small,anchor=west,text=Fslate] at (.04,4.76) {Same unit radius; target at right};
+\node[font=\sffamily\bfseries\fontsize{7.6}{8}\selectfont] at (1.19,2.13) {Square};
+\node[font=\sffamily\bfseries\fontsize{7.6}{8}\selectfont] at (3.55,2.13) {Hexagon};
+\node at (1.19,1.72) {$90^\circ\quad\varepsilon_y=0$};
+\node[text=Fterra] at (3.55,1.72) {$120^\circ\quad\varepsilon_y=1/2$};
+\node[small] at (1.19,1.29) {No one-step loss};
+\node[small] at (3.55,1.29) {One-step loss possible};
+\filldraw[fill=Fmint,draw=Fjade,line width=.4pt] (.19,.48)--(.46,.59)--(.46,.37)--cycle;
+\node[anchor=west,small] at (.61,.48) {Winning cone $C_y$: $a_y\in C_y$ in both};
+\node[small,anchor=west,text=Fslate] at (5.24,4.76) {Target-minus-rival score};
+\begin{scope}[shift={(6.38,2.15)},x=1.62cm,y=21cm]
+  \foreach \m/\lab in {0/0,.05/0.05,.10/0.10}{
+    \draw[gridline] (-.15,\m)--(2.08,\m);
+    \node[small,anchor=east,text=Fslate] at (-.22,\m) {$\lab$};}
+  \draw[axis] (-.15,.106)--(-.15,-.032);
+  \draw[Fslate,line width=.5pt,densely dotted] (-.15,0)--(2.08,0);
+  \draw[Flilac,line width=.8pt,dash pattern=on 2.4pt off 1.05pt]
+    (0,-0.000000001)--(1,.024999999)--(2,.000003904842822546883);
+  \draw[Fterra,line width=.87pt,dash pattern=on 3pt off 1.0pt on .65pt off 1.0pt]
+    (0,0.000000001)--(1,-.024999999)--(2,.09998828347153237);
+  \node[small,text=Flilac,anchor=south] at (.91,.029) {vs.\ slot 2};
+  \node[small,text=Fterra,anchor=south east] at (1.98,.1007) {vs.\ slot 4};
+  \fill[Flilac] (1,.024999999) circle[radius=1.35pt];
+  \fill[Fterra] (2,.09998828347153237) circle[radius=1.45pt];
+  \path (0,0) ++(0pt,-0.00000002100000cm) coordinate (fstart);
+  \path (1,0) ++(0pt,-0.52499997900000cm) coordinate (fdip);
+  \path (2,0) ++(0pt,0.00008200169927cm) coordinate (fend);
+  \draw[Fink,line width=1.34pt] (fstart)--(fdip)--(fend);
+  \foreach \n in {fstart,fdip} \filldraw[draw=Fink,fill=white,line width=.82pt] (\n) circle[radius=1.85pt];
+  \filldraw[draw=Fjade,fill=Fjade,line width=.82pt] (fend) circle[radius=2.18pt];
+  \node[small,anchor=south west] at (-.11,.005) {$-10^{-9}$};
+  \node[small,anchor=north,text=Fterra] at (1,-.0276) {$-0.0250$};
+  \node[small,anchor=north east,text=Fjade] at (2.12,-.0165) {$+3.90\!\times\!10^{-6}$};
+  \foreach \n in {0,1,2} \node[small] at (\n,-.048) {$n=\n$};
+\end{scope}
+\draw[Fink,line width=1.15pt] (5.30,.53)--(5.66,.53);
+\node[small,anchor=west] at (5.77,.53) {Worst margin};
+\node[small,anchor=east,text=Fslate] at (10.20,.53) {Read: $2\to4\to\mathbf{1}$};
+\node[small,anchor=west,text=Fslate] at (10.63,4.76) {Upper endpoint $\Phi_K(B/T)$};
+\begin{scope}[shift={(11.62,1.45)},x=5.58cm,y=27.8cm]
+  \def\crit{.40067855555310333} \def\limitval{.03030303030303}
+  \fill[Fmint!86] (0,0) rectangle (\crit,.103);
+  \foreach \m/\lab in {0/1.00,.05/1.05,.10/1.10}{
+    \draw[gridline] (0,\m)--(.60,\m);
+    \node[small,anchor=east,text=Fslate] at (-.016,\m) {$\lab$};}
+  \draw[axis] (0,.104)--(0,0)--(.60,0);
+  \foreach \v/\lab in {0/0,.2/0.2,.4/0.4,.6/0.6}{
+   \draw[axis] (\v,0)--(\v,-.002);
+   \node[small,anchor=north] at (\v,-.0033) {$\lab$};}
+  \draw[Fslate,line width=.78pt,dash pattern=on 2.5pt off 1.6pt]
+    plot[domain=0:.6,samples=42] (\x,{phirat(\x,8)-1});
+  \draw[Fjade,line width=1.28pt]
+    plot[domain=0:.6,samples=42] (\x,{phirat(\x,3)-1});
+  \draw[Fslate,line width=.85pt,densely dotted] (0,0)--(.60,0);
+  \draw[Fterra,line width=.65pt,dash pattern=on 1.2pt off 1.05pt]
+    (0,\limitval)--(\crit,\limitval)--(\crit,0);
+  \filldraw[Fterra,fill=white,line width=.9pt] (\crit,\limitval) circle[radius=2pt];
+  \node[small,anchor=south west,text=Fterra] at (.023,.0316) {$q=34/33$};
+  \foreach \k/\tone in {8/Fslate,3/Fjade,2/Fslate}
+    \node[small,anchor=west,text=\tone] at (.61,{phirat(.6,\k)-1}) {$K=\k$};
+\end{scope}
+\node[small,anchor=east] at (15.05,.84) {Score range $B/T$};
+\filldraw[fill=Fmint,draw=Fjade,line width=.45pt] (10.72,.35) rectangle (10.99,.53);
+\node[anchor=west,small] at (11.12,.44) {Stable for the three-slot example};
+\end{tikzpicture}
+\end{document}

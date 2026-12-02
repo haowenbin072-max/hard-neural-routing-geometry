@@ -1,0 +1,10 @@
+{
+  "source_archive_name": "HAICIO架构源代码.zip",
+  "source_archive_sha256": "f9749d5679a144a6973f22a639acd5a3fd4cb48658f1a3c01e946e1e50e02402",
+  "source_bundle_member_suffix": "HAICIO_CVPR-2027_RELEASE/MODEL/haicio_model.py",
+  "source_bundle_sha256": "8d852d3e233d15b8d5f8c1fe0fadc1731f2663066a5a99a5c5d89aa9966b44fe",
+  "key_in_embedded_sources": "haicio_c3.counterfactual_credit",
+  "extracted_module_sha256": "691d860eea488b9aaaaf619689e673ff4a6ebe55a1d048d82c9ee27a65cc54a9",
+  "artifact": "inputs/counterfactual_credit.py",
+  "imports": "Python standard library and torch only. No package-relative imports. Byte-for-byte UTF-8 of frozen embedded source; no native extension loaded."
+}
